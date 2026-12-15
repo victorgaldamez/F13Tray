@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+
+    <!-- Configuracion general -->
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <!-- Identificacion de la aplicacion -->
+    <AssemblyName>Presencia</AssemblyName>
+    <RootNamespace>Presencia</RootNamespace>
+    <Product>Presencia</Product>
+    <Title>Presencia</Title>
+    <Description>Aplicacion de presencia en Windows</Description>
+
+    <!-- Publicacion standalone Windows x64 -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <EnableCompressionInSingleFile>false</EnableCompressionInSingleFile>
+
+    <!-- Configuracion de compilacion -->
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+
+  </PropertyGroup>
+
+</Project>

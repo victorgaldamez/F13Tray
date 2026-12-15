@@ -28,7 +28,7 @@ internal sealed class TrayApp : ApplicationContext
     {
         greenIcon = CircleIcon(Color.LimeGreen);
         redIcon = CircleIcon(Color.Red);
-        toggle = new ToolStripMenuItem("Pausar F13", null, (_, _) => Toggle());
+        toggle = new ToolStripMenuItem("Pausar Presencia", null, (_, _) => Toggle());
         var menu = new ContextMenuStrip();
         menu.Items.Add(toggle);
         menu.Items.Add(new ToolStripSeparator());
@@ -37,7 +37,7 @@ internal sealed class TrayApp : ApplicationContext
         tray = new NotifyIcon
         {
             Icon = greenIcon,
-            Text = "F13 activa (cada 60 segundos)",
+            Text = "Presencia activa",
             ContextMenuStrip = menu,
             Visible = true
         };
@@ -56,14 +56,14 @@ internal sealed class TrayApp : ApplicationContext
         {
             SendKeys.SendWait("{F13}");
             tray.Icon = greenIcon;
-            tray.Text = "F13 activa (cada 60 segundos)";
+            tray.Text = "Presencia activa";
         }
         catch (Exception)
         {
             active = false;
             timer.Stop();
             UpdateStatus();
-            tray.Text = "F13 detenida: error al enviar tecla";
+            tray.Text = "Presencia detenida: error al enviar tecla";
         }
     }
 
@@ -82,8 +82,8 @@ internal sealed class TrayApp : ApplicationContext
     private void UpdateStatus()
     {
         tray.Icon = active ? greenIcon : redIcon;
-        tray.Text = active ? "F13 activa (cada 60 segundos)" : "F13 pausada";
-        toggle.Text = active ? "Pausar F13" : "Activar F13";
+        tray.Text = active ? "Presencia activa" : "Presencia pausada";
+        toggle.Text = active ? "Pausar Presencia" : "Activar Presencia";
     }
 
     private static Icon CircleIcon(Color color)
